@@ -105,3 +105,7 @@
 /* Kim Pan-sun profile: verified graphic, never misrepresent concert photos as portrait */
 .master-feature-photo img{object-fit:contain}
 .master-photo img{object-fit:contain}
+
+/* 2026-11-27 김판순 단장님 사진: 실제 portrait 전체 표시 */
+.master-photo img,.master-feature-photo img{object-fit:contain!important;object-position:center center!important;background:#f5eef0;}
+.master-feature-photo{display:flex;align-items:center;justify-content:center;}
