@@ -109,3 +109,8 @@
 /* 2026-11-27 김판순 단장님 사진: 실제 portrait 전체 표시 */
 .master-photo img,.master-feature-photo img{object-fit:contain!important;object-position:center center!important;background:#f5eef0;}
 .master-feature-photo{display:flex;align-items:center;justify-content:center;}
+
+/* 김판순 단장 사진을 잘림 없이 표시하고 실패 시 원인을 안내 */
+.master-photo img, .master-feature-photo img { width:100%; height:auto; max-height:520px; object-fit:contain !important; object-position:center !important; background:#f9f3f0; }
+.master-photo, .master-feature-photo { overflow:hidden; }
+.master-image-missing::after { content:attr(data-photo-error); display:block; padding:30px 14px; color:#880c36; text-align:center; font-weight:600; line-height:1.6; }

@@ -1,0 +1,1 @@
+GitHub 최상위에 index.html, script.js, styles.css 3개를 교체하세요. assets/kim.jpg는 기존 것을 그대로 유지하세요.
