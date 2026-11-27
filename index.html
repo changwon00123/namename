@@ -14,27 +14,6 @@
   <script src="audio.js" defer></script>
   <script src="script.js" defer></script>
 
-  <script>
-    // 이미지 위치 복구: GitHub에 최상위 또는 assets 폴더로 올렸을 때 모두 지원
-    document.addEventListener('error', function(event) {
-      const img = event.target;
-      if (!(img instanceof HTMLImageElement)) return;
-      const fallback = img.dataset.imageFallback || '';
-      if (fallback === 'done') return;
-      const filename = (img.currentSrc || img.src).split('?')[0].split('/').pop();
-      if (!filename) return;
-      if (!fallback) {
-        img.dataset.imageFallback = 'assets';
-        img.src = 'assets/' + filename + '?v=20261118-images-fixed-v3';
-      } else {
-        img.dataset.imageFallback = 'done';
-        if (filename !== 'master-placeholder.svg') {
-          img.src = './master-placeholder.svg';
-          img.alt = img.alt + ' (이미지 파일 확인 필요)';
-        }
-      }
-    }, true);
-  </script>
 </head>
 <body>
   <a href="#main" class="skip-link">본문으로 바로가기</a>
@@ -69,9 +48,9 @@
         </div>
       </section>
       <section class="dashboard" aria-label="대학 주요 소식">
-        <a class="campus-card content-card" href="#campus/life"><img src="./campus-life.webp" alt="캠퍼스에서 펼쳐지는 전통 공연과 북"/><div class="campus-card-shade"></div><div class="card-copy"><span class="card-kicker">CAMPUS LIFE</span><h2>판소리대학교의 오늘</h2><p>전통과 현대가 어우러진<br/>예술과 감성의 캠퍼스</p><span class="small-cta">더보기 <b>→</b></span></div></a>
+        <a class="campus-card content-card" href="#campus/life"><img src="./assets/campus-life.webp" alt="캠퍼스에서 펼쳐지는 전통 공연과 북"/><div class="campus-card-shade"></div><div class="card-copy"><span class="card-kicker">CAMPUS LIFE</span><h2>판소리대학교의 오늘</h2><p>전통과 현대가 어우러진<br/>예술과 감성의 캠퍼스</p><span class="small-cta">더보기 <b>→</b></span></div></a>
         <section class="notice-card content-card"><div class="notice-heading"><div><span class="card-kicker">NOTICE &amp; NEWS</span><h2>대학 소식</h2></div><a href="#square/notices" aria-label="대학 소식 더보기">더보기 &nbsp;＋</a></div><div class="news-tabs" role="tablist"><button class="active" role="tab" aria-selected="true" data-tab="notice">공지사항</button><button role="tab" aria-selected="false" data-tab="academic">학사안내</button><button role="tab" aria-selected="false" data-tab="event">행사안내</button></div><ul class="news-list" id="news-list"></ul></section>
-        <a class="culture-card content-card" href="#square/culture"><img src="./culture.webp" alt="전통 궁궐과 노을을 표현한 문화행사 배너"/><div class="culture-overlay"><div class="culture-slogan">판소리,<br/>세상을 잇다</div><span class="culture-link">문화행사 살펴보기 &nbsp; →</span><div class="culture-dots"><i class="selected"></i><i></i><i></i></div></div></a>
+        <a class="culture-card content-card" href="#square/culture"><img src="./assets/culture.webp" alt="전통 궁궐과 노을을 표현한 문화행사 배너"/><div class="culture-overlay"><div class="culture-slogan">판소리,<br/>세상을 잇다</div><span class="culture-link">문화행사 살펴보기 &nbsp; →</span><div class="culture-dots"><i class="selected"></i><i></i><i></i></div></div></a>
       </section>
 
       <section class="gallery-section" aria-labelledby="gallery-heading">
@@ -94,7 +73,7 @@
       </section>
       <section class="admission-feature" aria-label="입학 안내 바로가기"><div class="admission-feature-inner"><div><span>2027 PANSORI ADMISSIONS · DEMO</span><h2>소리의 미래가 시작되는 곳</h2><p>전통의 가르침을 잇는 판소리 전문 교육과정과 온라인 원서접수 체험</p></div><div class="admission-feature-actions"><a href="#admission/guide">2027 모집요강 보기 ↗</a><a href="#admission/apply">온라인 원서접수 체험 ↗</a></div></div></section><section class="president-feature" aria-labelledby="president-feature-title">
         <div class="president-feature-inner">
-          <div class="president-feature-image"><img src="./president-kang.webp?v=20261118-images-fixed-v3" onerror="this.onerror=null;this.src='./president-kang.jpg?v=20261118-images-fixed-v3';" alt="강문경 판소리대학교 총장 프로필 사진" loading="lazy" width="420" height="560" /></div>
+          <div class="president-feature-image"><img src="./assets/president-kang.webp?v=20261118-clean" onerror="this.onerror=null;this.src='./assets/president-kang.jpg?v=20261118-clean';" alt="강문경 판소리대학교 총장 프로필 사진" loading="lazy" width="420" height="560" /></div>
           <div class="president-feature-content">
             <span class="president-kicker">MESSAGE FROM THE PRESIDENT</span>
             <p class="president-small">판소리대학교 총장 인사말</p>
@@ -105,7 +84,7 @@
           </div>
         </div>
       </section>
-      <section class="master-feature" aria-labelledby="master-feature-title"><div class="master-feature-inner"><div class="master-feature-photo"><img src="./gallery-2020-1.jpg" alt="판소리 공연 현장 사진. 사진 속 특정 인물을 김판순 단장으로 식별한 것은 아닙니다." loading="lazy" onerror="this.onerror=null;this.src='./master-placeholder.svg';this.alt='김판순 단장 사진 등록 대기 이미지';"></div><div class="master-feature-text"><span class="president-kicker">TRADITION &amp; MASTER</span><h2 id="master-feature-title">소리를 잇는 스승,<br>김판순 단장님</h2><p>판소리고법 전승과 창극, 역사문화 교육 활동을 이어온 김판순 단장님의 주요 활동과 연혁을 만나보세요.</p><div class="master-feature-buttons"><a href="#about/master">스승 소개 보기 →</a><a href="#about/master-history">주요 활동 연혁 →</a><a href="#square/videos">판소리 영상관 →</a></div><small>※ 공연 현장 사진입니다. 김판순 단장님의 인물 사진으로 확인된 이미지는 아닙니다.</small></div></div></section>
+      <section class="master-feature" aria-labelledby="master-feature-title"><div class="master-feature-inner"><div class="master-feature-photo"><img src="./assets/master-kim-profile.svg" alt="김판순 단장 사진 미확보: 판소리 스승 소개용 문자 그래픽" loading="lazy"></div><div class="master-feature-text"><span class="president-kicker">TRADITION &amp; MASTER</span><h2 id="master-feature-title">소리를 잇는 스승,<br>김판순 단장님</h2><p>판소리고법 전승과 창극, 역사문화 교육 활동을 이어온 김판순 단장님의 주요 활동과 연혁을 만나보세요.</p><div class="master-feature-buttons"><a href="#about/master">스승 소개 보기 →</a><a href="#about/master-history">주요 활동 연혁 →</a><a href="#square/videos">판소리 영상관 →</a></div><small>※ 실제 인물 사진은 확인·사용 허락 후 게시 예정입니다. 다른 인물이나 공연사진을 개인 초상으로 사용하지 않았습니다.</small></div></div></section>
     </div>
     <div id="page-view" hidden><section class="page-hero"><div class="page-hero-inner"><p class="page-overline">PANSORI UNIVERSITY</p><h1 id="page-title">대학소개</h1><p id="page-description">전통을 잇고 새로운 미래를 열어갑니다.</p></div></section><div class="breadcrumb" id="breadcrumb"></div><div class="page-layout"><aside class="side-nav"><h2 id="side-title">대학소개</h2><nav id="side-links" aria-label="하위 메뉴"></nav></aside><article class="page-content"><div class="page-title-row"><p id="page-category">PANSORI UNIVERSITY</p><h2 id="content-title"></h2></div><div id="page-body"></div></article></div></div>
   </main>
